@@ -1,39 +1,57 @@
 /* Omar_aix design section.
-   Replaces the "design work being prepared" panel with the real pieces:
-   the A1 teachers campaign, four YouTube thumbnails and a book spread. */
+   Replaces the "design work being prepared" panel with the real pieces,
+   grouped by kind of work. Each design shows a uniform cover card; clicking
+   a card opens it full size in a viewer. */
 (function () {
   "use strict";
 
-  var D = [
-    { src: "site/designs/a1-salama.png",  cap: "A1 \u00b7 English" },
-    { src: "site/designs/a1-hisham.png",  cap: "A1 \u00b7 Maths" },
-    { src: "site/designs/a1-galgal.png",  cap: "A1 \u00b7 Chemistry" },
-    { src: "site/designs/a1-science.png", cap: "A1 \u00b7 Science" },
-    { src: "site/designs/a1-chem.png",    cap: "A1 \u00b7 Chemistry" },
-    { src: "site/designs/a1-team.png",    cap: "A1 \u00b7 The team" },
-    { src: "site/designs/thumb-pe.png",   cap: "Physics \u00b7 potential energy", wide: 1 },
-    { src: "site/designs/thumb-ke.png",   cap: "Physics \u00b7 kinetic energy",   wide: 1 },
-    { src: "site/designs/thumb-work.png", cap: "Physics \u00b7 work",             wide: 1 },
-    { src: "site/designs/thumb-nano.png", cap: "Physics \u00b7 nanotechnology",   wide: 1 },
-    { src: "site/designs/book.png",       cap: "Summer course \u00b7 book spread", wide: 1 }
+  var GROUPS = [
+    {
+      key: "a1",
+      kind: "portrait",
+      en: "A1 \u00b7 teachers campaign", zh: "A1 \u00b7 \u6559\u5e08\u7cfb\u5217",
+      items: [
+        { src: "site/designs/a1-salama.png",  cap: "A1 \u00b7 English" },
+        { src: "site/designs/a1-hisham.png",  cap: "A1 \u00b7 Maths" },
+        { src: "site/designs/a1-galgal.png",  cap: "A1 \u00b7 Chemistry" },
+        { src: "site/designs/a1-science.png", cap: "A1 \u00b7 Science" },
+        { src: "site/designs/a1-chem.png",    cap: "A1 \u00b7 Chemistry" },
+        { src: "site/designs/a1-team.png",    cap: "A1 \u00b7 The team" }
+      ]
+    },
+    {
+      key: "thumb",
+      kind: "wide",
+      en: "YouTube thumbnails", zh: "YouTube \u7f29\u7565\u56fe",
+      items: [
+        { src: "site/designs/thumb-pe.png",   cap: "Physics \u00b7 potential energy" },
+        { src: "site/designs/thumb-ke.png",   cap: "Physics \u00b7 kinetic energy" },
+        { src: "site/designs/thumb-work.png", cap: "Physics \u00b7 work" },
+        { src: "site/designs/thumb-nano.png", cap: "Physics \u00b7 nanotechnology" }
+      ]
+    },
+    {
+      key: "book",
+      kind: "book",
+      en: "Book spread", zh: "\u4e66\u7c4d\u8de8\u9875",
+      items: [
+        { src: "site/designs/book.png", cap: "Summer course \u00b7 book spread" }
+      ]
+    }
   ];
 
   var TXT = {
     en: {
       label: "Design work",
       title: "Posters, thumbnails and print",
-      lead: "A set made for A1, a teaching centre in Egypt: one poster per teacher, a team poster, four YouTube thumbnails and a book spread.",
-      a1: "A1 \u00b7 teachers campaign",
-      wide: "YouTube thumbnails",
-      book: "Book spread"
+      lead: "A set made for A1, a teaching centre in Egypt: one poster per teacher, a team poster, four YouTube thumbnails and a book spread. Tap a cover to see it full size.",
+      close: "Close", prev: "Previous", next: "Next", open: "Open"
     },
     zh: {
       label: "\u8bbe\u8ba1\u4f5c\u54c1",
       title: "\u6d77\u62a5\u3001\u7f29\u7565\u56fe\u4e0e\u5370\u5237\u54c1",
-      lead: "\u4e3a\u57c3\u53ca\u6559\u5b66\u4e2d\u5fc3 A1 \u5236\u4f5c\u7684\u4e00\u7ec4\u4f5c\u54c1\u3002",
-      a1: "A1 \u00b7 \u6559\u5e08\u7cfb\u5217",
-      wide: "YouTube \u7f29\u7565\u56fe",
-      book: "\u4e66\u7c4d\u8de8\u9875"
+      lead: "\u4e3a\u57c3\u53ca\u6559\u5b66\u4e2d\u5fc3 A1 \u5236\u4f5c\u7684\u4e00\u7ec4\u4f5c\u54c1\u3002\u70b9\u51fb\u5c01\u9762\u67e5\u770b\u5b8c\u6574\u56fe\u7247\u3002",
+      close: "\u5173\u95ed", prev: "\u4e0a\u4e00\u5f20", next: "\u4e0b\u4e00\u5f20", open: "\u6253\u5f00"
     }
   };
 
@@ -41,15 +59,29 @@
     ".aix-designs{display:block}",
     ".aix-dlead{max-width:62ch;margin:10px 0 0;font-size:15px;line-height:1.6;color:#93a1b1}",
     ".aix-dhead{margin:34px 0 14px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#00d4c8}",
+    ".aix-dhead em{font-style:normal;color:#445566;margin-left:8px}",
     ".aix-dgrid{display:grid;gap:14px}",
-    ".aix-dgrid--a1{grid-template-columns:repeat(6,minmax(0,1fr))}",
+    ".aix-dgrid--portrait{grid-template-columns:repeat(3,minmax(0,1fr))}",
     ".aix-dgrid--wide{grid-template-columns:repeat(2,minmax(0,1fr))}",
     ".aix-dgrid--book{grid-template-columns:minmax(0,1fr)}",
-    ".aix-dfig{margin:0;overflow:hidden;border-radius:10px;border:1px solid rgba(0,212,200,.14);background:#0d0f12}",
-    ".aix-dfig img{display:block;width:100%;height:auto}",
-    ".aix-dfig figcaption{padding:8px 10px;font-size:12px;line-height:1.35;color:#93a1b1}",
-    "@media(max-width:900px){.aix-dgrid--a1{grid-template-columns:repeat(3,minmax(0,1fr))}}",
-    "@media(max-width:560px){.aix-dgrid--a1{grid-template-columns:repeat(2,minmax(0,1fr))}.aix-dgrid--wide{grid-template-columns:minmax(0,1fr)}}"
+    ".aix-dcard{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;font:inherit}",
+    ".aix-dcover{display:block;position:relative;overflow:hidden;border-radius:10px;border:1px solid rgba(0,212,200,.14);background:#0d0f12}",
+    ".aix-dcover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}",
+    ".aix-dcard:hover .aix-dcover img{transform:scale(1.04)}",
+    ".aix-dcard:focus-visible .aix-dcover{outline:2px solid #00d4c8;outline-offset:3px}",
+    ".aix-dgrid--portrait .aix-dcover{aspect-ratio:3/4}",
+    ".aix-dgrid--wide .aix-dcover{aspect-ratio:16/9}",
+    ".aix-dgrid--book .aix-dcover{aspect-ratio:3/2}",
+    ".aix-dcap{display:block;padding:8px 2px 0;font-size:12px;line-height:1.35;color:#93a1b1}",
+    ".aix-lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;background:rgba(3,5,7,.95)}",
+    ".aix-lb[data-open='1']{display:flex}",
+    ".aix-lb img{max-width:94vw;max-height:80vh;width:auto;height:auto;border-radius:8px;box-shadow:0 24px 80px rgba(0,0,0,.6)}",
+    ".aix-lb-cap{font-size:13px;color:#93a1b1;letter-spacing:.04em}",
+    ".aix-lb-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,212,200,.3);background:rgba(13,15,18,.9);color:#e8eef5;font-size:18px;line-height:1;cursor:pointer}",
+    ".aix-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,212,200,.3);background:rgba(13,15,18,.9);color:#e8eef5;font-size:18px;cursor:pointer}",
+    ".aix-lb-prev{left:14px}.aix-lb-next{right:14px}",
+    "@media(max-width:900px){.aix-dgrid--portrait{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+    "@media(max-width:560px){.aix-dgrid--portrait{grid-template-columns:repeat(2,minmax(0,1fr))}.aix-dgrid--wide{grid-template-columns:minmax(0,1fr)}}"
   ].join("");
 
   function esc(s) {
@@ -58,32 +90,95 @@
     });
   }
 
-  function fig(d) {
-    return '<figure class="aix-dfig"><img src="' + d.src + '" alt="' + esc(d.cap) +
-      '" loading="lazy" decoding="async"><figcaption>' + esc(d.cap) + "</figcaption></figure>";
+  function card(g, gi, it, ii, t) {
+    return '<button class="aix-dcard" type="button" data-g="' + gi + '" data-i="' + ii +
+      '" aria-label="' + esc(t.open + " " + it.cap) + '">' +
+      '<span class="aix-dcover"><img src="' + it.src + '" alt="' + esc(it.cap) +
+      '" loading="lazy" decoding="async"></span>' +
+      '<span class="aix-dcap">' + esc(it.cap) + "</span></button>";
+  }
+
+  function markup(t) {
+    return '<span class="aix-soon-label">' + esc(t.label) + "</span>" +
+      "<h2>" + esc(t.title) + "</h2>" +
+      '<p class="aix-dlead">' + esc(t.lead) + "</p>" +
+      GROUPS.map(function (g, gi) {
+        return '<h3 class="aix-dhead">' + esc(g.en) + "<em>" + g.items.length + "</em></h3>" +
+          '<div class="aix-dgrid aix-dgrid--' + g.kind + '">' +
+          g.items.map(function (it, ii) { return card(g, gi, it, ii, t); }).join("") +
+          "</div>";
+      }).join("");
+  }
+
+  var lb, lbImg, lbCap, cur = { g: 0, i: 0 };
+
+  function show(g, i) {
+    var grp = GROUPS[g];
+    if (!grp) return;
+    var n = grp.items.length;
+    i = (i + n) % n;
+    cur = { g: g, i: i };
+    var it = grp.items[i];
+    lbImg.src = it.src;
+    lbImg.alt = it.cap;
+    lbCap.textContent = it.cap;
+    lb.setAttribute("data-open", "1");
+    document.body.style.overflow = "hidden";
+  }
+
+  function hide() {
+    lb.setAttribute("data-open", "0");
+    document.body.style.overflow = "";
+  }
+
+  function wire(root, t) {
+    if (root.getAttribute("data-aix-wired") === "1") return;
+    root.setAttribute("data-aix-wired", "1");
+
+    lb = document.createElement("div");
+    lb.className = "aix-lb";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML =
+      '<button class="aix-lb-x" type="button" aria-label="' + esc(t.close) + '">\u2715</button>' +
+      '<button class="aix-lb-nav aix-lb-prev" type="button" aria-label="' + esc(t.prev) + '">\u2039</button>' +
+      '<img alt="">' +
+      '<button class="aix-lb-nav aix-lb-next" type="button" aria-label="' + esc(t.next) + '">\u203a</button>' +
+      '<span class="aix-lb-cap"></span>';
+    document.body.appendChild(lb);
+    lbImg = lb.querySelector("img");
+    lbCap = lb.querySelector(".aix-lb-cap");
+
+    lb.querySelector(".aix-lb-x").addEventListener("click", hide);
+    lb.querySelector(".aix-lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(cur.g, cur.i - 1); });
+    lb.querySelector(".aix-lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(cur.g, cur.i + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) hide(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.getAttribute("data-open") !== "1") return;
+      if (e.key === "Escape") hide();
+      if (e.key === "ArrowLeft") show(cur.g, cur.i - 1);
+      if (e.key === "ArrowRight") show(cur.g, cur.i + 1);
+    });
+
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".aix-dcard") : null;
+      if (!b) return;
+      e.preventDefault();
+      show(parseInt(b.getAttribute("data-g"), 10), parseInt(b.getAttribute("data-i"), 10));
+    });
   }
 
   function build() {
-    var panel = document.querySelector(".aix-soon");
-    if (!panel || panel.getAttribute("data-aix-designs") === "1") return;
+    var panel = document.querySelector(".aix-designs") || document.querySelector(".aix-soon");
+    if (!panel) return;
     var t = TXT[document.documentElement.lang] || TXT.en;
-
-    var a1 = D.filter(function (d) { return !d.wide; });
-    var wide = D.filter(function (d) { return d.wide && d.src.indexOf("book") < 0; });
-    var book = D.filter(function (d) { return d.src.indexOf("book") > -1; });
-
-    panel.className = "aix-designs";
-    panel.setAttribute("data-aix-designs", "1");
-    panel.innerHTML =
-      '<span class="aix-soon-label">' + esc(t.label) + "</span>" +
-      "<h2>" + esc(t.title) + "</h2>" +
-      '<p class="aix-dlead">' + esc(t.lead) + "</p>" +
-      '<h3 class="aix-dhead">' + esc(t.a1) + "</h3>" +
-      '<div class="aix-dgrid aix-dgrid--a1">' + a1.map(fig).join("") + "</div>" +
-      '<h3 class="aix-dhead">' + esc(t.wide) + "</h3>" +
-      '<div class="aix-dgrid aix-dgrid--wide">' + wide.map(fig).join("") + "</div>" +
-      '<h3 class="aix-dhead">' + esc(t.book) + "</h3>" +
-      '<div class="aix-dgrid aix-dgrid--book">' + book.map(fig).join("") + "</div>";
+    if (panel.getAttribute("data-aix-designs") !== "1" || panel.getAttribute("data-lang") !== document.documentElement.lang) {
+      panel.className = "aix-designs";
+      panel.setAttribute("data-aix-designs", "1");
+      panel.setAttribute("data-lang", document.documentElement.lang);
+      panel.innerHTML = markup(t);
+    }
+    wire(panel, t);
   }
 
   function start() {
@@ -93,9 +188,8 @@
     build();
     var n = 0;
     var iv = setInterval(function () { build(); if (++n > 60) clearInterval(iv); }, 300);
-    window.addEventListener("resize", build, { passive: true });
     if (window.MutationObserver) {
-      new MutationObserver(build).observe(document.body, { childList: true, subtree: true });
+      new MutationObserver(function () { build(); }).observe(document.body, { childList: true, subtree: true });
     }
   }
 
