@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" width="100%" alt="Omar_aix — the portfolio of Omar Mostafa">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-en-zh.svg">
+    <img src="assets/header-light-en-zh.svg" width="100%" alt="Omar_aix — the portfolio of Omar Mostafa">
   </picture>
 </p>
 
@@ -17,13 +17,13 @@
 
 **[Open the live page →](https://omar-mostafa-eg.github.io/Omar_aix/)**
 
-![The portfolio home page: hero, portrait, navigation](preview.png)
+![The portfolio home page: hero, portrait, navigation](preview-home.png)
 
 </div>
 
 ## What this is
 
-A one-page portfolio site: a hero, then sections for about, skills, portfolio, certificates, services and contact, with a language switch for English, Arabic and Chinese.
+A one-page portfolio site: a hero, then sections for about, skills, portfolio, certificates, services and contact, with a language switch for English and Chinese.
 
 The page is a compiled front-end build. `index.html` is a small document that mounts the app into a `#root` element and loads one hashed JavaScript bundle and one hashed stylesheet.
 
@@ -37,7 +37,7 @@ This repository holds the build output only. There is no source tree here, so ch
 | `index-EjRXs6QX.js` | the compiled app bundle, styles and components included |
 | `index-DINYELTz.css` | the compiled stylesheet |
 | `portrait.jpg` | the portrait used on the page and in its link previews |
-| `preview.png` | the screenshot above |
+| `preview-home.png` | the screenshot above |
 
 ## Run it locally
 
