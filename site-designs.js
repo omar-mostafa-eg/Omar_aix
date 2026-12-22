@@ -44,6 +44,7 @@
     ".aix-dgrid{display:grid;gap:14px}",
     ".aix-dgrid--a1{grid-template-columns:repeat(6,minmax(0,1fr))}",
     ".aix-dgrid--wide{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    ".aix-dgrid--book{grid-template-columns:minmax(0,1fr)}",
     ".aix-dfig{margin:0;overflow:hidden;border-radius:10px;border:1px solid rgba(0,212,200,.14);background:#0d0f12}",
     ".aix-dfig img{display:block;width:100%;height:auto}",
     ".aix-dfig figcaption{padding:8px 10px;font-size:12px;line-height:1.35;color:#93a1b1}",
@@ -82,7 +83,7 @@
       '<h3 class="aix-dhead">' + esc(t.wide) + "</h3>" +
       '<div class="aix-dgrid aix-dgrid--wide">' + wide.map(fig).join("") + "</div>" +
       '<h3 class="aix-dhead">' + esc(t.book) + "</h3>" +
-      '<div class="aix-dgrid aix-dgrid--wide">' + book.map(fig).join("") + "</div>";
+      '<div class="aix-dgrid aix-dgrid--book">' + book.map(fig).join("") + "</div>";
   }
 
   function start() {
