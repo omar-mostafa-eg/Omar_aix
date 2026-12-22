@@ -60,10 +60,11 @@
     }
   ];
 
-  var state = { lang: null, wrap: null, soon: null, grid: null, filter: null };
+  var state = { lang: null, wrap: null, soon: null, grid: null, filter: null, forced: false };
 
   function dict() {
     var l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    if (l === "ar") l = "en";
     return T[l] || T.en;
   }
 
@@ -158,8 +159,31 @@
     state.soon = soon;
   }
 
+  /* --- 3. English and Chinese only: hide the Arabic option --------------- */
+  function hideArabic() {
+    var btns = document.querySelectorAll("button, a");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var label = (b.textContent || "").trim();
+      if (label === "AR" || label === "\u0627\u0644\u0639\u0631\u0628\u064a\u0629") {
+        if (b.style.display !== "none") b.style.display = "none";
+        b.setAttribute("data-aix-hidden", "1");
+      }
+    }
+    if (!state.forced && (document.documentElement.lang || "").slice(0, 2).toLowerCase() === "ar") {
+      state.forced = true;
+      for (var j = 0; j < btns.length; j++) {
+        if ((btns[j].textContent || "").trim() === "EN") {
+          btns[j].click();
+          break;
+        }
+      }
+    }
+  }
+
   function tick() {
     try {
+      hideArabic();
       reveal();
       build();
       if (state.grid && state.grid.isConnected) {
