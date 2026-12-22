@@ -1,6 +1,11 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" width="100%" alt="Omar_aix — the portfolio of Omar Mostafa">
+  </picture>
+</p>
 
-# Omar_aix
+<div align="center">
 
 **The compiled single-page portfolio: AI art and visual identity work.**
 
