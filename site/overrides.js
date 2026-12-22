@@ -8,9 +8,14 @@
   var T = {
     en: {
       projects: "Projects",
-      soon: "Design work",
-      soonTitle: "Selected design work is being prepared",
-      soonBody: "New pieces go up here as they are finished.",
+      designs: {
+        label: "Design work",
+        title: "Posters, thumbnails and print",
+        lead: "A set made for A1, a teaching centre in Egypt: one poster per teacher, a team poster, four YouTube thumbnails and a book spread.",
+        a1: "A1 \u00b7 teachers campaign",
+        thumbs: "YouTube thumbnails",
+        book: "Book spread"
+      },
       open: "Open project \u2197",
       evT: "Evacurate",
       evD: "Two-room emergency exit system: an Arduino Uno reads fire and gas in each room and opens both exit doors.",
@@ -34,9 +39,14 @@
     },
     zh: {
       projects: "\u9879\u76ee",
-      soon: "\u8bbe\u8ba1\u4f5c\u54c1",
-      soonTitle: "\u7cbe\u9009\u8bbe\u8ba1\u4f5c\u54c1\u6b63\u5728\u51c6\u5907\u4e2d",
-      soonBody: "\u5b8c\u6210\u7684\u65b0\u4f5c\u54c1\u5c06\u5728\u6b64\u5c55\u793a\u3002",
+      designs: {
+        label: "\u8bbe\u8ba1\u4f5c\u54c1",
+        title: "\u6d77\u62a5\u3001\u7f29\u7565\u56fe\u4e0e\u5370\u5237\u54c1",
+        lead: "\u4e3a\u57c3\u53ca\u6559\u5b66\u4e2d\u5fc3 A1 \u5236\u4f5c\u7684\u4e00\u7ec4\u4f5c\u54c1\uff1a\u6bcf\u4f4d\u8001\u5e08\u4e00\u5f20\u6d77\u62a5\u3001\u56e2\u961f\u6d77\u62a5\u3001\u56db\u5f20 YouTube \u7f29\u7565\u56fe\u4e0e\u4e00\u4e2a\u4e66\u7c4d\u8de8\u9875\u3002",
+        a1: "A1 \u00b7 \u6559\u5e08\u7cfb\u5217",
+        thumbs: "YouTube \u7f29\u7565\u56fe",
+        book: "\u4e66\u7c4d\u8de8\u9875"
+      },
       open: "\u6253\u5f00\u9879\u76ee \u2197",
       evT: "Evacurate",
       evD: "\u4e24\u4e2a\u623f\u95f4\u7684\u7d27\u6025\u758f\u6563\u7cfb\u7edf\uff1aArduino \u8bfb\u53d6\u6bcf\u4e2a\u623f\u95f4\u7684\u706b\u7130\u4e0e\u71c3\u6c14\uff0c\u5e76\u81ea\u52a8\u6253\u5f00\u4e24\u6247\u5b89\u5168\u95e8\u3002",
@@ -109,6 +119,40 @@
       '<span class="aix-link">' + esc(t.open) + "</span></div></a>";
   }
 
+  /* --- 2b. The design section: the real pieces ------------------------- */
+  var DESIGNS = [
+    { src: "site/designs/a1-salama.png",  cap: "A1 \u00b7 English",    kind: "a1" },
+    { src: "site/designs/a1-hisham.png",  cap: "A1 \u00b7 Maths",      kind: "a1" },
+    { src: "site/designs/a1-galgal.png",  cap: "A1 \u00b7 Chemistry",  kind: "a1" },
+    { src: "site/designs/a1-science.png", cap: "A1 \u00b7 Science",    kind: "a1" },
+    { src: "site/designs/a1-chem.png",    cap: "A1 \u00b7 Chemistry",  kind: "a1" },
+    { src: "site/designs/a1-team.png",    cap: "A1 \u00b7 The team",   kind: "a1" },
+    { src: "site/designs/thumb-pe.png",   cap: "Physics \u00b7 potential energy", kind: "wide" },
+    { src: "site/designs/thumb-ke.png",   cap: "Physics \u00b7 kinetic energy",   kind: "wide" },
+    { src: "site/designs/thumb-work.png", cap: "Physics \u00b7 work",             kind: "wide" },
+    { src: "site/designs/thumb-nano.png", cap: "Physics \u00b7 nanotechnology",   kind: "wide" },
+    { src: "site/designs/book.png",       cap: "Summer course \u00b7 book spread", kind: "book" }
+  ];
+
+  function designs(t) {
+    var T = t.designs;
+    function group(title, kind, cls) {
+      var items = DESIGNS.filter(function (d) { return d.kind === kind; });
+      return '<h3 class="aix-dhead">' + esc(title) + "</h3>" +
+        '<div class="aix-dgrid ' + cls + '">' +
+        items.map(function (d) {
+          return '<figure class="aix-dfig"><img src="' + d.src + '" alt="' + esc(d.cap) +
+            '" loading="lazy" decoding="async"><figcaption>' + esc(d.cap) + "</figcaption></figure>";
+        }).join("") + "</div>";
+    }
+    return '<span class="aix-soon-label">' + esc(T.label) + "</span>" +
+      "<h2>" + esc(T.title) + "</h2>" +
+      '<p class="aix-dlead">' + esc(T.lead) + "</p>" +
+      group(T.a1, "a1", "aix-dgrid--a1") +
+      group(T.thumbs, "wide", "aix-dgrid--wide") +
+      group(T.book, "book", "aix-dgrid--book");
+  }
+
   function build() {
     var grid = findGrid();
     if (!grid) return;
@@ -145,12 +189,9 @@
     wrap.setAttribute("dir", document.documentElement.dir || "ltr");
     wrap.innerHTML = PROJECTS.map(function (p) { return card(t, p); }).join("");
 
-    var soon = document.createElement("div");
-    soon.className = "aix-soon";
-    soon.innerHTML =
-      '<span class="aix-soon-label">' + esc(t.soon) + "</span>" +
-      "<h3>" + esc(t.soonTitle) + "</h3>" +
-      "<p>" + esc(t.soonBody) + "</p>";
+    var soon = document.createElement("section");
+    soon.className = "aix-designs";
+    soon.innerHTML = designs(t);
 
     grid.parentNode.insertBefore(wrap, grid.nextSibling);
     grid.parentNode.insertBefore(soon, wrap.nextSibling);
@@ -201,8 +242,20 @@
     }
   }
 
+  /* --- 7. No LinkedIn link until the right profile URL is confirmed ------ */
+  function dropLinkedIn() {
+    try {
+      var as = document.querySelectorAll('a[href*="linkedin.com"]');
+      for (var i = as.length - 1; i >= 0; i--) {
+        var a = as[i];
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }
+    } catch (e) {}
+  }
+
   function start() {
     tick();
+    dropLinkedIn();
     var n = 0;
     var iv = setInterval(function () {
       tick();
@@ -211,7 +264,7 @@
     window.addEventListener("scroll", reveal, { passive: true });
     window.addEventListener("resize", tick, { passive: true });
     if (window.MutationObserver) {
-      new MutationObserver(function () { tick(); })
+      new MutationObserver(function () { tick(); dropLinkedIn(); })
         .observe(document.body, { childList: true, subtree: true });
     }
   }
