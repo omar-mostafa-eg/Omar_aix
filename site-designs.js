@@ -11,12 +11,12 @@
       kind: "portrait",
       en: "A1 \u00b7 teachers campaign", zh: "A1 \u00b7 \u6559\u5e08\u7cfb\u5217",
       items: [
-        { src: "site/designs/a1-salama.png",  cap: "A1 \u00b7 English" },
-        { src: "site/designs/a1-hisham.png",  cap: "A1 \u00b7 Maths" },
-        { src: "site/designs/a1-galgal.png",  cap: "A1 \u00b7 Chemistry" },
-        { src: "site/designs/a1-science.png", cap: "A1 \u00b7 Science" },
-        { src: "site/designs/a1-chem.png",    cap: "A1 \u00b7 Chemistry" },
-        { src: "site/designs/a1-team.png",    cap: "A1 \u00b7 The team" }
+        { src: "site/designs/a1-salama.jpg",  cap: "A1 \u00b7 English" },
+        { src: "site/designs/a1-hisham.jpg",  cap: "A1 \u00b7 Maths" },
+        { src: "site/designs/a1-galgal.jpg",  cap: "A1 \u00b7 Chemistry" },
+        { src: "site/designs/a1-science.jpg", cap: "A1 \u00b7 Science" },
+        { src: "site/designs/a1-chem.jpg",    cap: "A1 \u00b7 Chemistry" },
+        { src: "site/designs/a1-team.jpg",    cap: "A1 \u00b7 The team" }
       ]
     },
     {
@@ -24,10 +24,10 @@
       kind: "wide",
       en: "YouTube thumbnails", zh: "YouTube \u7f29\u7565\u56fe",
       items: [
-        { src: "site/designs/thumb-pe.png",   cap: "Physics \u00b7 potential energy" },
-        { src: "site/designs/thumb-ke.png",   cap: "Physics \u00b7 kinetic energy" },
-        { src: "site/designs/thumb-work.png", cap: "Physics \u00b7 work" },
-        { src: "site/designs/thumb-nano.png", cap: "Physics \u00b7 nanotechnology" }
+        { src: "site/designs/thumb-pe.jpg",   cap: "Physics \u00b7 potential energy" },
+        { src: "site/designs/thumb-ke.jpg",   cap: "Physics \u00b7 kinetic energy" },
+        { src: "site/designs/thumb-work.jpg", cap: "Physics \u00b7 work" },
+        { src: "site/designs/thumb-nano.jpg", cap: "Physics \u00b7 nanotechnology" }
       ]
     },
     {
@@ -35,7 +35,7 @@
       kind: "book",
       en: "Book spread", zh: "\u4e66\u7c4d\u8de8\u9875",
       items: [
-        { src: "site/designs/book.png", cap: "Summer course \u00b7 book spread" }
+        { src: "site/designs/book.jpg", cap: "Summer course \u00b7 book spread" }
       ]
     }
   ];
@@ -66,8 +66,8 @@
     ".aix-dgrid--book{grid-template-columns:minmax(0,1fr)}",
     ".aix-dcard{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;font:inherit}",
     ".aix-dcover{display:block;position:relative;overflow:hidden;border-radius:10px;border:1px solid rgba(0,212,200,.14);background:#0d0f12}",
-    ".aix-dcover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}",
-    ".aix-dcard:hover .aix-dcover img{transform:scale(1.04)}",
+    ".aix-dcover img{display:block;width:100%;height:100%;object-fit:contain;background:#0d0f12;transition:transform .45s ease}",
+    ".aix-dcard:hover .aix-dcover img{transform:scale(1.02)}",
     ".aix-dcard:focus-visible .aix-dcover{outline:2px solid #00d4c8;outline-offset:3px}",
     ".aix-dgrid--portrait .aix-dcover{aspect-ratio:3/4}",
     ".aix-dgrid--wide .aix-dcover{aspect-ratio:16/9}",
@@ -94,7 +94,7 @@
     return '<button class="aix-dcard" type="button" data-g="' + gi + '" data-i="' + ii +
       '" aria-label="' + esc(t.open + " " + it.cap) + '">' +
       '<span class="aix-dcover"><img src="' + it.src + '" alt="' + esc(it.cap) +
-      '" loading="lazy" decoding="async"></span>' +
+      '"></span>' +
       '<span class="aix-dcap">' + esc(it.cap) + "</span></button>";
   }
 
