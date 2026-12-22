@@ -242,20 +242,20 @@
     }
   }
 
-  /* --- 7. No LinkedIn link until the right profile URL is confirmed ------ */
-  function dropLinkedIn() {
+  /* --- 7. Point every LinkedIn link at the real profile ------------------ */
+  var LINKEDIN = "https://www.linkedin.com/in/omar-mostafa-78886742b";
+  function fixLinkedIn() {
     try {
       var as = document.querySelectorAll('a[href*="linkedin.com"]');
-      for (var i = as.length - 1; i >= 0; i--) {
-        var a = as[i];
-        if (a.parentNode) a.parentNode.removeChild(a);
+      for (var i = 0; i < as.length; i++) {
+        if (as[i].getAttribute("href") !== LINKEDIN) as[i].setAttribute("href", LINKEDIN);
       }
     } catch (e) {}
   }
 
   function start() {
     tick();
-    dropLinkedIn();
+    fixLinkedIn();
     var n = 0;
     var iv = setInterval(function () {
       tick();
@@ -264,7 +264,7 @@
     window.addEventListener("scroll", reveal, { passive: true });
     window.addEventListener("resize", tick, { passive: true });
     if (window.MutationObserver) {
-      new MutationObserver(function () { tick(); dropLinkedIn(); })
+      new MutationObserver(function () { tick(); fixLinkedIn(); })
         .observe(document.body, { childList: true, subtree: true });
     }
   }
