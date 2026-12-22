@@ -1,0 +1,26 @@
+/* Omar_aix mobile layout fixes */
+/* 5. Small screens: kill the dead space above the footer, keep the floating
+   buttons clear of the footer icons, and stop cards clipping at the edges. */
+@media (max-width: 480px) {
+  section#contact {
+    padding-top: 64px !important;
+    padding-bottom: 40px !important;
+  }
+  section#contact .contact-left {
+    gap: 20px !important;
+  }
+  section#contact a[href^="https://wa.me"],
+  section#contact a[href^="https://t.me"],
+  section#contact a[href*="instagram"],
+  section#contact a[href*="linkedin"],
+  section#contact a[href*="mostaql"] {
+    padding: 14px 16px !important;
+  }
+  footer {
+    padding-top: 32px !important;
+    padding-bottom: 108px !important;   /* room for the chat bubble + back-to-top */
+  }
+  footer .flex.items-center.gap-6 {
+    gap: 18px !important;
+  }
+}
