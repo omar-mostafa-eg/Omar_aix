@@ -1,0 +1,139 @@
+/* Site overrides: reveal animations, project cards, placeholders. */
+
+/* 1. Release entrance animations that never finish, so section content is visible. */
+[data-aix-revealed="1"] {
+  opacity: 1 !important;
+}
+
+/* 2. Projects grid */
+.aix-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 0 0 24px;
+}
+
+.aix-proj {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(68, 85, 102, 0.25);
+  background-color: #111820;
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.aix-proj:hover {
+  border-color: #00d4c8;
+  transform: translateY(-3px);
+}
+
+.aix-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0c1015;
+}
+
+.aix-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.aix-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 20px;
+}
+
+.aix-meta h3 {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #f0f4f8;
+}
+
+.aix-meta p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #93a1b1;
+}
+
+.aix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aix-chips li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 212, 200, 0.35);
+  font-family: Orbitron, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00d4c8;
+}
+
+.aix-link {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+/* 3. Deliberate placeholder for work that is not ready */
+.aix-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 28px 24px;
+  border-radius: 12px;
+  border: 1px dashed rgba(68, 85, 102, 0.45);
+  background: linear-gradient(180deg, rgba(17, 24, 32, 0.9), rgba(12, 16, 21, 0.9));
+}
+
+.aix-soon-label {
+  font-family: Orbitron, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #00d4c8;
+}
+
+.aix-soon h3 {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f4f8;
+}
+
+.aix-soon p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #93a1b1;
+}
+
+/* 4. Arabic headline: keep it inside the viewport */
+[dir="rtl"] h1 {
+  font-size: clamp(2rem, 5.2vw, 4.2rem) !important;
+  line-height: 1.15 !important;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
