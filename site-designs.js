@@ -387,14 +387,14 @@
    text is under them. On a phone the bubble also keeps its hover label, which
    the build clips to a stub reading "Cl" beside the circle.
 
-   This hides that label under 900px so the bubble is a clean circle, and
-   parks either widget out of sight whenever it would cover text at rest.
-   Nothing here touches the widgets above 900px. */
+   This hides that clipped label at every width, so the bubble is a clean
+   circle, and parks either widget out of sight on a phone whenever it would
+   cover text at rest. Above 900px the widgets only lose the stub. */
 (function () {
   "use strict";
 
   var CSS = [
-    "@media(max-width:900px){a[href*='wa.me'][class*='fixed']>*:not(:first-child){display:none!important}}"
+    "a[href*='wa.me'][class*='fixed']>*:not(:first-child){display:none!important}"
   ].join("");
 
   var busy = false;
