@@ -227,6 +227,7 @@
     { t: "Certificate of Completion (PMI)\u00ae", i: "", d: "Aug 2026", f: "assets/certs/pmi.jpg" },
     { t: "1 million prompter", i: "", d: "Apr 2026", f: "assets/certs/prompter.jpg" },
     { t: "Introduction to Cybersecurity", i: "Cisco", d: "Aug 2026", f: "assets/certs/cybersecurity.jpg" },
+    { t: "Computer Hardware Basics", i: "Cisco Networking Academy", d: "Dec 2026", f: "assets/certs/computer-hardware-basics.jpg" },
     { t: "Art Director, Graphic Designer", i: "MindLuster", d: "Jan 2025", f: "assets/certs/art-director.jpg" },
     { t: "computer essential", i: "Edraak", d: "Jul 2024", f: "assets/certs/computer-essential.jpg" },
     { t: "Introduction to Programming Using Python", i: "Edraak", d: "Jul 2024", f: "assets/certs/python.jpg" },
