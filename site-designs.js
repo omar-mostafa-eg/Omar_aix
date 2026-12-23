@@ -425,25 +425,18 @@
   function covers(el) {
     var r = el.getBoundingClientRect();
     if (!r.width || !r.height) return false;
-    var pts = [
-      [r.left + 8, r.top + 8], [r.right - 8, r.top + 8],
-      [r.left + 8, r.bottom - 8], [r.right - 8, r.bottom - 8],
-      [r.left + r.width / 2, r.top + r.height / 2]
-    ];
-    var pe = el.style.getPropertyValue("pointer-events");
-    var prio = el.style.getPropertyPriority("pointer-events");
-    el.style.setProperty("pointer-events", "none", "important");
-    var hit = false;
-    for (var i = 0; i < pts.length && !hit; i++) {
-      var x = pts[i][0], y = pts[i][1];
-      if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;
-      var e = document.elementFromPoint(x, y);
-      if (!e || e === el || el.contains(e)) continue;
-      if (e.tagName === "IMG" || e.tagName === "svg" || e.tagName === "SVG") { hit = true; break; }
-      if (ownText(e).length > 1) hit = true;
+    var nodes = document.querySelectorAll("p,span,a,li,h1,h2,h3,h4,h5,h6,small,strong,em,time,label,img,svg,td,th");
+    for (var i = 0; i < nodes.length; i++) {
+      var e = nodes[i];
+      if (e === el || el.contains(e) || e.contains(el)) continue;
+      if (getComputedStyle(e).position === "fixed") continue;
+      var er = e.getBoundingClientRect();
+      if (er.width < 2 || er.height < 2) continue;
+      if (er.right <= r.left || er.left >= r.right || er.bottom <= r.top || er.top >= r.bottom) continue;
+      if (e.tagName === "IMG" || e.tagName === "svg" || e.tagName === "SVG") return true;
+      if (ownText(e).length > 1) return true;
     }
-    if (pe) el.style.setProperty("pointer-events", pe, prio); else el.style.removeProperty("pointer-events");
-    return hit;
+    return false;
   }
 
   function park(el) {
