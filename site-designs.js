@@ -225,6 +225,7 @@
     { t: "introduction To programming using C++", i: "Udemy", d: "", f: "assets/certs/cpp.jpg" },
     { t: "Communication Foundations", i: "LinkedIn", d: "Aug 2026", f: "assets/certs/communication-foundations.jpg" },
     { t: "Certificate of Completion (PMI)\u00ae", i: "", d: "Apr 2026", f: "assets/certs/pmi.jpg" },
+    { t: "1 million prompter", i: "", d: "Apr 2026", f: "assets/certs/prompter.jpg" },
     { t: "Introduction to Cybersecurity", i: "Cisco", d: "Aug 2026", f: "assets/certs/cybersecurity.jpg" },
     { t: "Art Director, Graphic Designer", i: "MindLuster", d: "Jan 2025", f: "assets/certs/art-director.jpg" },
     { t: "computer essential", i: "Edraak", d: "Jul 2024", f: "assets/certs/computer-essential.jpg" },
@@ -374,6 +375,127 @@
     if (window.MutationObserver) {
       new MutationObserver(function () { build(); }).observe(document.body, { childList: true, subtree: true });
     }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
+/* ---- floating widgets ----------------------------------------------------
+   The built site floats a WhatsApp bubble bottom-left and a back-to-top
+   button bottom-right, both position:fixed, so they sit on top of whatever
+   text is under them. On a phone the bubble also keeps its hover label, which
+   the build clips to a stub reading "Cl" beside the circle.
+
+   This hides that label under 900px so the bubble is a clean circle, and
+   parks either widget out of sight whenever it would cover text at rest.
+   Nothing here touches the widgets above 900px. */
+(function () {
+  "use strict";
+
+  var CSS = [
+    "@media(max-width:900px){a[href*='wa.me'][class*='fixed']>*:not(:first-child){display:none!important}}"
+  ].join("");
+
+  var busy = false;
+
+  function widgets() {
+    var out = [];
+    var all = document.querySelectorAll("a,button");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (r.width < 36 || r.height < 36 || r.width > 220 || r.height > 120) continue;
+      if (getComputedStyle(el).position !== "fixed") continue;
+      if (r.top <= 0) continue;
+      out.push(el);
+    }
+    return out;
+  }
+
+  function ownText(el) {
+    var t = "";
+    for (var i = 0; i < el.childNodes.length; i++) {
+      if (el.childNodes[i].nodeType === 3) t += el.childNodes[i].nodeValue;
+    }
+    return t.trim();
+  }
+
+  function covers(el) {
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var pts = [
+      [r.left + 8, r.top + 8], [r.right - 8, r.top + 8],
+      [r.left + 8, r.bottom - 8], [r.right - 8, r.bottom - 8],
+      [r.left + r.width / 2, r.top + r.height / 2]
+    ];
+    var pe = el.style.getPropertyValue("pointer-events");
+    var prio = el.style.getPropertyPriority("pointer-events");
+    el.style.setProperty("pointer-events", "none", "important");
+    var hit = false;
+    for (var i = 0; i < pts.length && !hit; i++) {
+      var x = pts[i][0], y = pts[i][1];
+      if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;
+      var e = document.elementFromPoint(x, y);
+      if (!e || e === el || el.contains(e)) continue;
+      if (e.tagName === "IMG" || e.tagName === "svg" || e.tagName === "SVG") { hit = true; break; }
+      if (ownText(e).length > 1) hit = true;
+    }
+    if (pe) el.style.setProperty("pointer-events", pe, prio); else el.style.removeProperty("pointer-events");
+    return hit;
+  }
+
+  function park(el) {
+    if (el.getAttribute("data-aix-parked") === "1") return;
+    el.setAttribute("data-aix-parked", "1");
+    el.setAttribute("data-aix-op", el.style.getPropertyValue("opacity"));
+    el.setAttribute("data-aix-op-prio", el.style.getPropertyPriority("opacity"));
+    el.setAttribute("data-aix-pe", el.style.getPropertyValue("pointer-events"));
+    el.setAttribute("data-aix-pe-prio", el.style.getPropertyPriority("pointer-events"));
+    el.style.setProperty("opacity", "0", "important");
+    el.style.setProperty("pointer-events", "none", "important");
+  }
+
+  function unpark(el) {
+    if (el.getAttribute("data-aix-parked") !== "1") return;
+    el.setAttribute("data-aix-parked", "0");
+    var op = el.getAttribute("data-aix-op") || "";
+    var opp = el.getAttribute("data-aix-op-prio") || "";
+    var pe = el.getAttribute("data-aix-pe") || "";
+    var pep = el.getAttribute("data-aix-pe-prio") || "";
+    if (op) el.style.setProperty("opacity", op, opp); else el.style.removeProperty("opacity");
+    if (pe) el.style.setProperty("pointer-events", pe, pep); else el.style.removeProperty("pointer-events");
+  }
+
+  function sweep() {
+    if (busy) return;
+    busy = true;
+    try {
+      var list = widgets();
+      var phone = window.innerWidth <= 900;
+      for (var i = 0; i < list.length; i++) {
+        if (!phone) { unpark(list[i]); continue; }
+        if (covers(list[i])) park(list[i]); else unpark(list[i]);
+      }
+    } finally { busy = false; }
+  }
+
+  function start() {
+    var st = document.createElement("style");
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var t = null;
+    function later() {
+      if (t) clearTimeout(t);
+      t = setTimeout(sweep, 180);
+    }
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    window.addEventListener("orientationchange", later);
+    document.addEventListener("click", function () { setTimeout(sweep, 60); });
+    setInterval(sweep, 2000);
+    setTimeout(sweep, 600);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
