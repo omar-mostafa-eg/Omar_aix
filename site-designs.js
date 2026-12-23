@@ -388,8 +388,9 @@
    the build clips to a stub reading "Cl" beside the circle.
 
    This hides that clipped label at every width, so the bubble is a clean
-   circle, and parks either widget out of sight on a phone whenever it would
-   cover text at rest. Above 900px the widgets only lose the stub. */
+   circle, and parks either widget out of sight whenever it would cover text
+   at rest. They come back as soon as the page scrolls or they sit over
+   empty space. */
 (function () {
   "use strict";
 
@@ -472,9 +473,7 @@
     busy = true;
     try {
       var list = widgets();
-      var phone = window.innerWidth <= 900;
       for (var i = 0; i < list.length; i++) {
-        if (!phone) { unpark(list[i]); continue; }
         if (covers(list[i])) park(list[i]); else unpark(list[i]);
       }
     } finally { busy = false; }
