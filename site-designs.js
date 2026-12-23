@@ -224,7 +224,7 @@
     { t: "E-learning", i: "Ministry of Communications and Information Technology (MCIT), Egypt", d: "Oct 2025", f: "assets/certs/e-learning.jpg" },
     { t: "introduction To programming using C++", i: "Udemy", d: "", f: "assets/certs/cpp.jpg" },
     { t: "Communication Foundations", i: "LinkedIn", d: "Aug 2026", f: "assets/certs/communication-foundations.jpg" },
-    { t: "Certificate of Completion (PMI)\u00ae", i: "", d: "Apr 2026", f: "assets/certs/pmi.jpg" },
+    { t: "Certificate of Completion (PMI)\u00ae", i: "", d: "Aug 2026", f: "assets/certs/pmi.jpg" },
     { t: "1 million prompter", i: "", d: "Apr 2026", f: "assets/certs/prompter.jpg" },
     { t: "Introduction to Cybersecurity", i: "Cisco", d: "Aug 2026", f: "assets/certs/cybersecurity.jpg" },
     { t: "Art Director, Graphic Designer", i: "MindLuster", d: "Jan 2025", f: "assets/certs/art-director.jpg" },
