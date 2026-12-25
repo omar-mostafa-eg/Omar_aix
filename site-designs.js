@@ -214,9 +214,11 @@
    the date only.
 
    Each card carries the certificate image LinkedIn holds behind that entry
-   (assets/certs/*.jpg, the largest size LinkedIn serves). The images are not
-   part of the page load: one is fetched the first time its card is opened, so
-   the grid weighs exactly what it weighed before. */
+   (assets/certs/*.jpg, the largest size LinkedIn serves). The top of that image
+   is shown inside the card as a framed preview, cropped by the frame, so the
+   card reads as something you can open; the same file is reused by the
+   lightbox, so opening one costs no extra request. Previews are lazy-loaded:
+   only the cards near the viewport fetch their image. */
 (function () {
   "use strict";
 
@@ -241,13 +243,21 @@
 
   var CSS = [
     ".aix-certs{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0;margin:0 0 8px}",
-    ".aix-cert{position:relative;display:flex;flex-direction:column;gap:7px;min-height:140px;padding:20px 18px 18px;border-radius:12px;border:1px solid rgba(0,212,200,.16);background:linear-gradient(180deg,rgba(0,212,200,.055),rgba(13,15,18,.92));text-align:left;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}",
+    ".aix-cert{position:relative;display:flex;flex-direction:column;padding:12px 12px 0;border-radius:12px;border:1px solid rgba(0,212,200,.16);background:linear-gradient(180deg,rgba(0,212,200,.055),rgba(13,15,18,.92));text-align:left;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease}",
+    ".aix-cert:hover{border-color:rgba(0,212,200,.5);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.45)}",
+    ".aix-cert:active{border-color:rgba(0,212,200,.6)}",
+    ".aix-cert:focus-visible{outline:2px solid #00d4c8;outline-offset:2px}",
+    ".aix-cert-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:8px;border:1px solid rgba(232,237,242,.16);background:#e8edf2;box-shadow:0 8px 22px rgba(0,0,0,.45)}",
+    ".aix-cert-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}",
+    ".aix-cert:hover .aix-cert-shot img{transform:scale(1.04)}",
+    ".aix-cert-shot:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,13,0) 62%,rgba(8,10,13,.34) 100%)}",
+    ".aix-cert-view{position:absolute;right:8px;bottom:8px;z-index:1;padding:4px 10px;border-radius:999px;border:1px solid rgba(0,212,200,.5);background:rgba(3,5,7,.82);font-family:Orbitron,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#00d4c8;pointer-events:none}",
+    ".aix-cert-body{display:flex;flex:1;flex-direction:column;gap:7px;padding:13px 0 14px}",
+    ".aix-cert--plain{min-height:140px;padding:0}",
+    ".aix-cert--plain .aix-cert-body{padding:20px 18px 18px}",
     ".aix-cert-t{font-family:'Space Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.35;color:#f0f4f8;word-break:break-word}",
     ".aix-cert-i{font-size:12.5px;line-height:1.45;color:#93a1b1}",
-    ".aix-cert-d{margin-top:auto;padding-top:6px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#00d4c8}",
-    ".aix-cert-view{position:absolute;top:12px;right:13px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,212,200,.72);pointer-events:none}",
-    ".aix-cert:active{border-color:rgba(0,212,200,.4)}",
-    ".aix-cert:focus-visible{outline:2px solid #00d4c8;outline-offset:2px}",
+    ".aix-cert-d{margin-top:auto;padding-top:8px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#00d4c8}",
     ".aix-clb{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(3,5,7,.96);overflow:auto;overscroll-behavior:contain}",
     ".aix-clb[data-open='1']{display:flex}",
     ".aix-clb figure{margin:0;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}",
@@ -256,7 +266,8 @@
     ".aix-clb-x{position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,212,200,.3);background:rgba(13,15,18,.9);color:#e8eef5;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-appearance:none;appearance:none;padding:0}",
     "body.aix-clb-open{overflow:hidden}",
     "@media(max-width:900px){.aix-certs{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-    "@media(max-width:560px){.aix-certs{grid-template-columns:minmax(0,1fr)}.aix-cert{min-height:0;padding:16px 16px 15px}.aix-clb{padding:10px}.aix-clb img{max-height:72vh}}"
+    "@media(max-width:560px){.aix-certs{grid-template-columns:minmax(0,1fr);gap:12px}.aix-cert{flex-direction:row;align-items:center;padding:10px}.aix-cert-shot{flex:0 0 116px;width:116px;aspect-ratio:4/3}.aix-cert-body{flex:1;min-width:0;padding:2px 0 2px 12px;gap:5px}.aix-cert-t{font-size:14px}.aix-cert-i{font-size:12px}.aix-cert-d{font-size:10px;letter-spacing:.12em;padding-top:6px}.aix-cert-view{right:5px;bottom:5px;padding:2px 6px;font-size:7.5px;letter-spacing:.08em}.aix-clb{padding:10px}.aix-clb img{max-height:72vh}}",
+    "@media(max-width:360px){.aix-cert-shot{flex:0 0 92px;width:92px}.aix-cert-body{padding-left:10px}.aix-cert-t{font-size:13px}.aix-cert-i{font-size:11.5px}.aix-cert-d{font-size:9.5px}}"
   ].join("");
 
   function esc(s) {
@@ -271,15 +282,24 @@
 
   function markup(t) {
     return CERTS.map(function (c) {
-      var inner =
+      var body =
+        '<span class="aix-cert-body">' +
         '<span class="aix-cert-t">' + esc(c.t) + "</span>" +
         (c.i ? '<span class="aix-cert-i">' + esc(c.i) + "</span>" : "") +
-        (c.d ? '<span class="aix-cert-d">' + esc(t.issued) + " " + esc(c.d) + "</span>" : "");
-      if (!c.f) return '<article class="aix-cert">' + inner + "</article>";
+        (c.d ? '<span class="aix-cert-d">' + esc(t.issued) + " " + esc(c.d) + "</span>" : "") +
+        "</span>";
+      if (!c.f) return '<article class="aix-cert aix-cert--plain">' + body + "</article>";
+      // The preview shows the top of the real certificate, cropped by the frame,
+      // so the card reads as something that opens. No preview where no image exists.
+      var shot =
+        '<span class="aix-cert-shot">' +
+        '<img src="' + esc(c.f) + '" alt="" loading="lazy" decoding="async">' +
+        '<span class="aix-cert-view" aria-hidden="true">' + esc(t.view) + "</span>" +
+        "</span>";
       return '<button type="button" class="aix-cert" data-img="' + esc(c.f) + '"' +
         ' data-title="' + esc(caption(c)) + '"' +
         ' aria-label="' + esc(t.view) + ": " + esc(caption(c)) + '">' +
-        inner + '<span class="aix-cert-view" aria-hidden="true">' + esc(t.view) + "</span>" +
+        shot + body +
         "</button>";
     }).join("");
   }
@@ -410,6 +430,9 @@
       if (r.width < 36 || r.height < 36 || r.width > 220 || r.height > 120) continue;
       if (getComputedStyle(el).position !== "fixed") continue;
       if (r.top <= 0) continue;
+      // The certificate viewer's own close button is fixed too. Parking it hides
+      // the only way out of the dialog on a phone.
+      if (el.closest && el.closest(".aix-clb,.aix-lb")) continue;
       out.push(el);
     }
     return out;
